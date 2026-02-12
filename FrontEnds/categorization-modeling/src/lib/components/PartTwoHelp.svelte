@@ -12,24 +12,35 @@
             <button class="close-button" on:click={onClose}>X</button>
             <h2>Part Two</h2>
             {#if firstLoad}
-                <p>Nicely done! If you'd like to take a brief break before beginning part two, remain on this page.</p><br /><br />
+                <p>
+                    Nicely done! If you'd like to take a brief break before
+                    beginning part two, remain on this page.
+                </p>
+                <br />
             {/if}
             <p>
-                This portion of the experiment will look a little different. Instead of sorting fruits, you'll be sorting flowers. Instead of edibility, you'll be sorting the flowers into "Male" and "Female".<br />
-                Sex is, as fruit edibility was, determined by a hidden rule based on flower traits.
+                You've enjoyed the delicious feast with the <i>Law-Jishun</i>
+                aliens, and as a parting gift, they gave you and your crew a
+                large bouquet of local <i>Fil-Ozifean</i>
+                flowers. On the journey home, your space ship's botanist has asked
+                for help analyzing these flowers.
+                <br />
+                The <i>Law-Jishuns</i> clarified before you left that each of the
+                flowers are either 'Staminate', meaning they contain exclusively male
+                reproductive organs, or 'Pistillate', meaning they contain exclusively
+                female reproductive organs. However, these organs look nothing like
+                their Earthly counterparts. Instead, the botanist believes that certain
+                characteristics of the flowers indicate sex. These characteristics
+                may include variations in Size, Color, Petal shape, and more.
             </p>
-            <p>Each flower varies by five features:</p>
-            <ul>
-                <li>Color: Blue or Pink</li>
-                <li>Size: Large or Small</li>
-                <li>Petal shape: Rounded or Angular</li>
-                <li>Thorns: Present or Absent</li>
-                <li>Leaves: Present or Absent</li>
-            </ul>
+            <br />
             <p>
-                After seeing each flower, again make a choice. You'll get immediate feedback.<br />
-                Again, your goal is to learn the hidden rule and apply it later in the session. <br />
-                Your rule for this portion is not related to the rule for the previous portion of the study.
+                You'll be shown images of various flowers the <i>Law-Jishuns</i>
+                gave you, and it's up to you to sort them as Staminate and Pistillate.
+                After making a choice, you'll receive immediate feedback whether
+                you took appropriate action or not. <br /> Your goal is to learn
+                what sorts of flowers belong to each sex, and apply this knowledge
+                later in the session.
             </p>
             <h3>Example</h3>
             <img
@@ -37,7 +48,10 @@
                 alt="Example Image"
                 class="example-image"
             />
-            <p>In this example, the fruit is small, has leaves, is pink, has angular petals, and has no thorns.</p>
+            <p>
+                In this example, the flower is small, has thorns, is orange, has
+                angular petals, and has no leaves.
+            </p>
             <button class="letsgo-button" on:click={onClose}>Let's go!</button>
         </div>
     </div>

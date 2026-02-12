@@ -13,6 +13,8 @@
     let manual = false;
     let error: string | null = null;
     let result: unknown = null;
+    let admit = false;
+    let word = "";
 
     let keys: any[] = [];
 
@@ -86,73 +88,91 @@
         }
     };
 
+    const checkPass = async () => {
+        console.log("Checking password " + word);
+        try {
+            const response = await fetch("/api/checkPass", {
+                method: "POST",
+                headers: {"Content-Type": "application/json" },
+                body: JSON.stringify({word}),
+            });
+
+            admit = response.ok;
+        } finally {};
+    }
+
     onMount(getKeyList);
 </script>
 
 <div class="main">
     <h1>Admin Dashboard</h1>
-    <div class="keyGen">
-        <h2>Generate a new user key:</h2>
-        <form on:submit={handleSubmit}>
-            <label>Pair? <input type="checkbox" bind:checked={pair} /></label>
-            <br />
-            <label>Training? <input type="checkbox" bind:checked={training} /></label>
-            <br />
-            <label
-                >{#if pair}P1's
-                {/if} First Name
-                <input type="text" bind:value={first1} /></label
-            ><br />
-            <label
-                >{#if pair}P1's
-                {/if} Last Name <input type="text" bind:value={last1} /></label
-            ><br />
-            {#if pair}
+    {#if admit}
+        <div class="keyGen">
+            <h2>Generate a new user key:</h2>
+            <form on:submit={handleSubmit}>
+                <label>Pair? <input type="checkbox" bind:checked={pair} /></label>
+                <br />
+                <label>Training? <input type="checkbox" bind:checked={training} /></label>
                 <br />
                 <label
-                    >P2's First Name <input
-                        type="text"
-                        bind:value={first2}
-                    /></label
+                    >{#if pair}P1's
+                    {/if} First Name
+                    <input type="text" bind:value={first1} /></label
                 ><br />
                 <label
-                    >P2's Last Name <input
-                        type="text"
-                        bind:value={last2}
+                    >{#if pair}P1's
+                    {/if} Last Name <input type="text" bind:value={last1} /></label
+                ><br />
+                {#if pair}
+                    <br />
+                    <label
+                        >P2's First Name <input
+                            type="text"
+                            bind:value={first2}
+                        /></label
+                    ><br />
+                    <label
+                        >P2's Last Name <input
+                            type="text"
+                            bind:value={last2}
+                        /></label
+                    ><br />
+                {/if}
+
+                <br />
+                <label
+                    >Manual group assignment? <input
+                        type="checkbox"
+                        bind:checked={manual}
                     /></label
                 ><br />
+                {#if manual}
+                    <label>Group <input type="number" bind:value={group} /></label
+                    ><br />
+                {/if}
+
+                <button type="submit">Get Key</button>
+            </form>
+        </div>
+
+        <div class="keyList">
+            {#if loadingList}
+                <p>Loading existing keys...</p>
+            {:else}
+                <table>
+                    <tbody>
+                        <tr><th>Key</th><th>Name(s)</th></tr>
+                        {#each keys as { key, names }}
+                            <tr><td>{key}</td><td>{names}</td></tr>
+                        {/each}
+                    </tbody>
+                </table>
             {/if}
-
-            <br />
-            <label
-                >Manual group assignment? <input
-                    type="checkbox"
-                    bind:checked={manual}
-                /></label
-            ><br />
-            {#if manual}
-                <label>Group <input type="number" bind:value={group} /></label
-                ><br />
-            {/if}
-
-            <button type="submit">Get Key</button>
-        </form>
-    </div>
-
-    <div class="keyList">
-        {#if loadingList}
-            <p>Loading existing keys...</p>
-        {:else}
-            <table>
-                <tbody>
-                    <tr><th>Key</th><th>Name(s)</th></tr>
-                    {#each keys as { key, names }}
-                        <tr><td>{key}</td><td>{names}</td></tr>
-                    {/each}
-                </tbody>
-            </table>
-        {/if}
-    </div>
+        </div>
+    {:else}
+        <label>Password <input type="password" bind:value={word} name="password" /></label>
+        <button on:click={checkPass}>Enter</button>
+    {/if}
 </div>
 
 <style>

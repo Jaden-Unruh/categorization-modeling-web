@@ -1,7 +1,7 @@
 <div class="main">
     <h1>That's the training!</h1>
     <h2>You've completed the training portion of the experiment.</h2>
-    <h2>Please see Jaden and Conor, who will issue you a new Session Key for the next portion of the experiment.</h2>
+    <h2>Please see Jaden and Conor, who will issue Session Key for the next portion of the experiment, and inform whether you'll be completing it alone or with a partner.</h2>
     <button on:click={window.location.href = "/"}><span>Back to home</span></button>
 </div>
 

@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>org.j3lsmp</groupId>
 	<artifactId>categorization-modeling.complete</artifactId>
-	<version>0.0.1-ALPHA</version>
+	<version>1.0.0</version>
 	<name>Categorization Modeling</name>
 	<description>Research project seeking to model categorization decision making behavior.</description>
 	<url/>
@@ -44,6 +44,16 @@
 			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
 			<version>3.0.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>5.5.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>5.5.0</version>
 		</dependency>
 	</dependencies>
 

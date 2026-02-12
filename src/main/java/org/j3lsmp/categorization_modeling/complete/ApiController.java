@@ -45,7 +45,7 @@ public class ApiController {
 			TrialInstance instance = Application.allKeys.get(key);
 			String names = instance.first1 + " " + instance.last1
 					+ ((instance.first2.length() == 0) ? "" : ", " + instance.first2 + " " + instance.last2)
-					+ "; Group: " + instance.group;
+					+ "; Stage: " + instance.currentPhase;
 			allKeys.put(key, names);
 		}
 		return ResponseEntity.ok(allKeys);
@@ -104,6 +104,32 @@ public class ApiController {
 		return ResponseEntity.ok(Map.of("imageUrl", imageUrl, "imageNum", imageNum, "isEvil", instance.isEvil));
 	}
 
+	@PostMapping("/endTrial/{sessionId}")
+	public ResponseEntity<?> submitQuestions(@PathVariable String sessionId, @RequestBody EndTrialResponses responses, HttpServletRequest request) {
+		String key = sessionId.substring(0, 3) + "-" + sessionId.substring(3);
+		TrialInstance instance = Application.allKeys.get(key);
+		
+		instance.perceivedRule = responses.perceived_rule();
+		instance.perceivedQuestion = responses.perceived_question();
+		instance.perceivedSexTerms = responses.perceived_sex_terms();
+
+		instance.accessAddresses.add(request.getRemoteAddr());
+		instance.write();
+		
+		return ResponseEntity.ok("All done.");
+	}
+	
+	/**
+	 * Yeah it's hella insecure but there's nothing sensitive. Just to make it a little harder for any CS majors taking the study to get at it.
+	 */
+	@PostMapping("/checkPass")
+	public ResponseEntity<?> checkPass(@RequestBody WordSubmit check, HttpServletRequest request) {
+		if (check.word().equals("jadenIsVeryCool"))
+			return ResponseEntity.ok(null);
+		else
+			return new ResponseEntity<>("Bad password", HttpStatus.FORBIDDEN);
+	}
+	
 	@PostMapping("/submit/{sessionId}/{trial}")
 	public ResponseEntity<?> submitResponse(@PathVariable String sessionId, @PathVariable String trial,
 			@RequestBody Choice choice, HttpServletRequest request) {
@@ -132,47 +158,50 @@ public class ApiController {
 			if (choice.choice().equals("discard"))
 				feedback = switch (instance.currentPhase) {
 				case TRAINING, PHASE_ZERO -> "Correct, that was inedible.";
-				case PHASE_ONE -> "Correct, the flower is male.";
+				case PHASE_ONE -> "Correct, the flower is staminate.";
 				};
 			else
 				feedback = switch (instance.currentPhase) {
-				case TRAINING, PHASE_ZERO -> "Eww, you shouldn't have eaten that...";
-				case PHASE_ONE -> "Incorrect, the flower is male.";
+				case TRAINING, PHASE_ZERO -> "Incorrect, you shouldn't have eaten that...";
+				case PHASE_ONE -> "Incorrect, the flower is staminate.";
 				};
 		else if (choice.choice().equals("discard"))
 			feedback = switch (instance.currentPhase) {
-			case TRAINING, PHASE_ZERO -> "Aww, you should've eaten that...";
-			case PHASE_ONE -> "Incorrect, the flower is female.";
+			case TRAINING, PHASE_ZERO -> "Incorrect, you should've eaten that...";
+			case PHASE_ONE -> "Incorrect, the flower is pistillate.";
 			};
 		else
 			feedback = switch (instance.currentPhase) {
 			case TRAINING, PHASE_ZERO -> "Correct, that was delicious.";
-			case PHASE_ONE -> "Correct, the flower is female.";
+			case PHASE_ONE -> "Correct, the flower is pistillate.";
 			};
 
 		String redir = "";
 
-		if (instance.currentTrial == 29) {
+		if ((instance.currentTrial == 19 && instance.currentPhase == ExperimentPhase.TRAINING) || instance.currentTrial == 39) {
 			switch (instance.currentPhase) {
 			case TRAINING:
 				redir = "training";
 			case PHASE_ONE:
 				redir += "end";
 				instance.currentTrial = Integer.MIN_VALUE;
-				instance.write();
 				break;
 			case PHASE_ZERO:
 				redir = "phaseOne";
 				instance.currentPhase = ExperimentPhase.PHASE_ONE;
 				instance.currentTrial = -1;
+				instance.nextTrial();
 			}
+		} else {
+			instance.nextTrial();
 		}
 
-		instance.nextTrial();
 
 		return ResponseEntity.ok(Map.of("feedback", feedback, "redir", redir));
 	}
 
+	
+	
 	private String getNewKey() {
 		int id;
 		do {
@@ -203,4 +232,11 @@ record FormData(String first1, String last1, String first2, String last2, Intege
 }
 
 record Choice(String choice, long timeTaken) {
+}
+
+record EndTrialResponses(String perceived_rule, String perceived_question, String perceived_sex_terms) {
+}
+
+record WordSubmit(String word) {
+	
 }

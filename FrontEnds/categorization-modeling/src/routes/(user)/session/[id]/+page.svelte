@@ -8,7 +8,7 @@
     let sessionId = get(page).params.id;
     let firstName = "";
     let trialNumber = 0;
-    let phase = 0;   
+    let phase = 0;
     let imageUrl = "";
     let imageNum = "";
     let feedback = "";
@@ -84,7 +84,7 @@
                 showHelp = true;
                 trialNumber = 0;
             } else if (redir == "end") {
-                window.location.href = "/endTrial";
+                window.location.href = "/endTrial/" + sessionId;
                 return;
             } else if (redir == "trainingend") {
                 window.location.href = "/endTraining";
@@ -133,7 +133,7 @@
         {#if phase < 1}
             <p>Is this fruit edible?</p>
         {:else}
-            <p>Is this flower male or female?</p>
+            <p>Is this flower pistillate or staminate?</p>
         {/if}
     {/if}
 
@@ -163,14 +163,14 @@
                 on:click={() => handleChoice("eat")}
                 disabled={loading}
             >
-                Female
+                Pistillate
             </button>
             <button
                 class="choice-button sex"
                 on:click={() => handleChoice("discard")}
                 disabled={loading}
             >
-                Male
+                Staminate
             </button>
         {/if}
     </div>

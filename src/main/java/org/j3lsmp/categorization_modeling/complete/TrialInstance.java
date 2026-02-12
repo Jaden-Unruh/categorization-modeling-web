@@ -17,6 +17,8 @@ public class TrialInstance {
 	final String KEY, first1, last1, first2, last2;
 	final int group;
 	final HashSet<String> accessAddresses = new HashSet<>();
+	
+	String perceivedRule = "", perceivedQuestion = "", perceivedSexTerms = "";
 
 	/**
 	 * This number tells us which of the variables to use for the rule - for
@@ -27,8 +29,6 @@ public class TrialInstance {
 	 */
 	int rule;
 
-	final Random trainingRand = new Random(0x0123456789abcdefL); // An arbitrarily selected 64 bit number
-	final Random trialRand = new Random(0xfedcba9876543210L); // Another arbitrarily selected 64 bit number
 	final Random actualRand = new Random(); // unseeded, for rule selection
 
 	TrialInstance(String key, String first1, String last1, String first2, String last2, int group, boolean training) {
@@ -59,10 +59,10 @@ public class TrialInstance {
 	void selectRule() {
 		switch (currentPhase) {
 		case TRAINING:
-			rule = TrialRules.TRAINING_RULE_OPTIONS[actualRand.nextInt(6)];
+			rule = TrialRules.TRAINING_RULE_OPTIONS[actualRand.nextInt(2)];
 			break;
 		case PHASE_ZERO:
-			rule = TrialRules.PHASE_ZERO_RULE_OPTIONS[actualRand.nextInt(4)];
+			rule = TrialRules.PHASE_ZERO_RULE_OPTIONS[actualRand.nextInt(2)];
 			break;
 		case PHASE_ONE:
 			rule = TrialRules.PHASE_ONE_RULE_OPTIONS[group % 2];
@@ -71,7 +71,14 @@ public class TrialInstance {
 	}
 
 	void nextTrial() {
-		image = trialRand.nextInt((currentPhase == ExperimentPhase.PHASE_ONE) ? 32 : 16);
+
+		currentTrial++;
+		
+		image = Integer.parseInt(switch(currentPhase) {
+		case TRAINING -> TrialRules.TRAINING_IMAGES[currentTrial];
+		case PHASE_ZERO -> TrialRules.PHASE_ZERO_IMAGES[currentTrial];
+		case PHASE_ONE -> TrialRules.PHASE_ONE_IMAGES[currentTrial];
+		}, 2);
 
 		int index = rearrangeNum(Integer.toBinaryString(image), rule);
 
@@ -86,8 +93,6 @@ public class TrialInstance {
 			isEvil = TrialRules.PHASE_ONE_RULE[index];
 			break;
 		}
-
-		currentTrial++;
 	}
 
 	static int rearrangeNum(String binaryNum, int rule) {
@@ -121,6 +126,10 @@ public class TrialInstance {
 		jsonData.put("currentTrial", currentTrial);
 		jsonData.put("currentImage", image);
 		jsonData.put("currentIsEvil", isEvil);
+		
+		jsonData.put("perceivedRule", perceivedRule);
+		jsonData.put("perceivedQuestion", perceivedQuestion);
+		jsonData.put("perceivedSexTerms", perceivedSexTerms);
 
 		ArrayList<HashMap<String, Object>> responsesJson = new ArrayList<>();
 		for (Response response : responses)
@@ -136,7 +145,7 @@ public class TrialInstance {
 
 		String folderPath = (Application.IS_WINDOWS)
 				? "E:\\Eclipse Spring\\workspace-spring-tool-suite-4-4.27.0.RELEASE\\categorization-modeling.complete\\testing\\output\\" + KEY
-				: ""; // TODO determine linux path on gcloud system
+				: "/home/jadenu/storage/output/" + KEY;
 		try {
 			File directory = new File(folderPath);
 			if (!directory.exists())

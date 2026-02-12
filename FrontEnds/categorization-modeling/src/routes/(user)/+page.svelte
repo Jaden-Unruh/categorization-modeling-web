@@ -2,6 +2,10 @@
     async function handleStart() {
         window.location.href = "/start";
     }
+
+    async function handleStartTraining() {
+        window.location.href = "/startTraining";
+    }
 </script>
 
 <style>
@@ -68,6 +72,9 @@
 
 <div class="main">
     <h1>Categorization Modeling</h1>
-    <p>Welcome to our project. To begin a new session, please press the button below.</p>
-    <button on:click={handleStart}><span>Begin</span></button>
+    <p>Welcome to our project. The experiment consists of two parts: first, a short training component, which you'll complete individually. Then, a longer main component, which you'll be asked to complete either alone or with a partner.</p>
+    <p>If, at any point in the experiment, screen spacing doesn't look right and you can't see things or reach buttons, try zooming out (⌘/Ctrl and '-').</p>
+    <p>When you're ready, select 'Begin Training' below. After you complete the training, see Jaden or Conor to get a Session Key to begin the main component.</p>
+    <button on:click={handleStartTraining}><span>Begin Training</span></button>
+    <button on:click={handleStart}><span>Begin (with Key)</span></button>
 </div>

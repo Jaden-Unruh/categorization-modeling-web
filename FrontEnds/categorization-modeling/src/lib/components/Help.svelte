@@ -11,23 +11,29 @@
             <button class="close-button" on:click={onClose}>X</button>
             <h2>Welcome to the Categorization Modeling study!</h2>
             <p>
-                In this task, you'll sort cartoon images of fruits into "edible"
-                or "inedible" categories.<br />
-                The edibility is determined by a hidden rule based on fruit traits.
+                You are an astronaut exploring distant planets. You've just
+                landed on the planet <i>Fil-Ozifee</i>, and the local aliens (<i
+                    >Law-Jishuns</i
+                >) are throwing a feast to celebrate your arrival.
+                Unfortunately, they don't know human dietary needs very well.
             </p>
-            <p>Each fruit varies by four features:</p>
-            <ul>
-                <li>Shape: Apple- or Pear-shaped</li>
-                <li>Color: Orange or Blue</li>
-                <li>Spots: Present or Absent</li>
-                <li>Stem: Present or Absent</li>
-            </ul>
+            <br />
             <p>
-                After seeing an image, choose whether to "eat" or "discard" it.
-                You'll get immediate feedback whether you took appropriate
-                action or not.<br />
-                Your goal is to learn the hidden rule and apply it later in the session.
-                The rule may involve one or multiple features.
+                The <i>Law-Jishun</i> leader, Harry Stoddle, keeps offering you local
+                fruits, and it's up to you to determine which fruits you can safely
+                eat. The fruits are quite varied - they may differ in Shape, Color,
+                Pattern, and more. Some of the fruits will be edible, and others
+                will be inedible.
+            </p>
+            <br />
+            <p>
+                You'll be shown images of various fruits Harry Stoddle is
+                offering, and it's up to you whether to "eat" or "discard" each
+                one. After making a choice, you'll receive immediate feedback
+                whether you took appropriate action or not. <br />
+                Your goal is to learn what sorts of fruits you can safely eat, and
+                apply this knowledge later in the session. Try to eat all edible
+                fruits, and discard all inedible fruits.
             </p>
             <h3>Example</h3>
             <img
@@ -37,9 +43,7 @@
             />
             <p>
                 In this example, the fruit is Apple-shaped, blue, has no spots,
-                and has a stem. If, say, you thought the rule was that all blue
-                fruits with stems were edible, you would choose to "Eat" this
-                fruit.
+                and has a stem.
             </p>
             <button class="letsgo-button" on:click={onClose}>Let's go!</button>
         </div>

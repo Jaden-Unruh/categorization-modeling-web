@@ -44,6 +44,10 @@ class EventListeners {
 			jsonData[i].put("currentImage", instance.image);
 			jsonData[i].put("currentIsEvil", instance.isEvil);
 			
+			jsonData[i].put("perceivedRule", instance.perceivedRule);
+			jsonData[i].put("perceivedQuestion", instance.perceivedQuestion);
+			jsonData[i].put("perceivedSexTerms", instance.perceivedSexTerms);
+			
 			ArrayList<HashMap<String, Object>> responses = new ArrayList<>();
 			for (Response response : instance.responses)
 				responses.add(response.output());
@@ -57,7 +61,7 @@ class EventListeners {
 		
 		String jsonString = mapper.writeValueAsString(jsonData);
 		
-		String folderPath = (Application.IS_WINDOWS) ? "E:\\Eclipse Spring\\workspace-spring-tool-suite-4-4.27.0.RELEASE\\categorization-modeling.complete\\testing\\output" : ""; //TODO determine linux path on gcloud system
+		String folderPath = (Application.IS_WINDOWS) ? "E:\\Eclipse Spring\\workspace-spring-tool-suite-4-4.27.0.RELEASE\\categorization-modeling.complete\\testing\\output" : "/home/jadenu/storage/output";
 		try {
 			File directory = new File(folderPath);
 			if (!directory.exists())
